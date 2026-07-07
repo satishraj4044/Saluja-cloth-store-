@@ -1,0 +1,4 @@
+## 2024-07-07 - [Fixed XSS in Reports and Report Tile Modal]
+**Vulnerability:** Staff name, position, attendance remarks, and advance notes were directly injected into the DOM via `innerHTML` in `generateReport` and `openReportTileModal` without sanitization. An attacker could execute arbitrary JavaScript by entering malicious payloads into these fields. Additionally, the `onclick` handlers for report tiles were vulnerable to attribute breakout.
+**Learning:** Passing complex JSON data as string literals within HTML event attributes (`onclick`) is brittle and insecure. Using the `data-*` attribute pattern is the repository's standard for safely passing data to JavaScript handlers.
+**Prevention:** Always escape user-controllable strings with `_esc()` before DOM injection and use `data-*` attributes for passing complex data to avoid attribute breakout and XSS.
